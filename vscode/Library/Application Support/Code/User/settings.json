@@ -1,7 +1,6 @@
 // Only non-default values live here: if a key is missing, VS Code's default is the choice.
 {
   // ── Look ────────────────────────────────────────────────
-  "workbench.colorTheme": "GitHub Dark Default",
   "workbench.iconTheme": "material-icon-theme",
   "workbench.startupEditor": "none",
   "workbench.tree.indent": 14,
@@ -40,20 +39,20 @@
   // ── Formatter per language ──────────────────────────────
   // Prettier only where it is the right tool, not as a global default
   "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][css][scss][html]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "[markdown]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     // Two trailing spaces are a hard line break in Markdown
     "files.trimTrailingWhitespace": false,
-    "editor.wordWrap": "on"
+    "editor.wordWrap": "on",
   },
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",
-      "source.organizeImports.ruff": "explicit"
-    }
+      "source.organizeImports.ruff": "explicit",
+    },
   },
   "[yaml]": { "editor.defaultFormatter": "redhat.vscode-yaml" },
   "[toml]": { "editor.defaultFormatter": "tamasfe.even-better-toml" },
@@ -66,12 +65,12 @@
     "**/.venv/**": true,
     "**/__pycache__/**": true,
     "**/_site/**": true,
-    "**/public/**": true
+    "**/public/**": true,
   },
   "search.exclude": {
     "**/.venv": true,
     "**/_site": true,
-    "**/public": true
+    "**/public": true,
   },
 
   // ── Git ─────────────────────────────────────────────────
@@ -93,7 +92,7 @@
     "MD013": false, // line length: notes wrap in the editor
     "MD033": false, // inline HTML: Quartz and Jekyll use it
     "MD025": false, // frontmatter title + H1 is normal in Quartz
-    "MD041": false // files start with frontmatter, not a heading
+    "MD041": false, // files start with frontmatter, not a heading
   },
   "markdown.extension.toc.updateOnSave": false,
 
@@ -105,7 +104,7 @@
   "material-icon-theme.files.associations": {
     "Brewfile": "ruby",
     "*.ghostty": "console",
-    ".stowrc": "settings"
+    ".stowrc": "settings",
   },
   "rainbow_csv.enable_auto_csv_lint": false,
   "godotTools.editorPath.godot4": "/Applications/Godot.app/Contents/MacOS/Godot",
@@ -114,7 +113,7 @@
     "vs-kubernetes.kubectl-path.mac": "/opt/homebrew/bin/kubectl",
     "vs-kubernetes.minikube-path.mac": "/opt/homebrew/bin/minikube",
     "checkForMinikubeUpgrade": false,
-    "vs-kubernetes.ignore-recommendations": true
+    "vs-kubernetes.ignore-recommendations": true,
   },
   "github.copilot.enable": { "*": false },
   "claudeCode.preferredLocation": "panel",
@@ -124,5 +123,11 @@
   "redhat.telemetry.enabled": false,
   "update.showReleaseNotes": false,
   "security.workspace.trust.untrustedFiles": "open",
-  "terminal.integrated.allowedLinkSchemes": ["file", "http", "https", "mailto", "vscode"]
+  "terminal.integrated.allowedLinkSchemes": [
+    "file",
+    "http",
+    "https",
+    "mailto",
+    "vscode",
+  ],
 }
