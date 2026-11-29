@@ -98,6 +98,18 @@
     "type": "command",
     "command": "~/.claude/statusline.sh"
   },
+  "skillOverrides": {
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:pdf": "name-only"
+  },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
