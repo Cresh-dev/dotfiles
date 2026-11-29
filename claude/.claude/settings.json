@@ -64,9 +64,6 @@
   },
   "deniedMcpServers": [
     {
-      "serverName": "claude.ai Notion"
-    },
-    {
       "serverName": "claude.ai Canva"
     },
     {
@@ -77,6 +74,9 @@
     },
     {
       "serverName": "claude.ai Context7"
+    },
+    {
+      "serverName": "claude.ai Microsoft Learn"
     }
   ],
   "hooks": {
@@ -114,15 +114,7 @@
     "clangd-lsp@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
-    "legal@synced": false,
-    "marketing@synced": false,
-    "searchfit-seo@synced": false,
-    "design@synced": false,
-    "canva@synced": false,
-    "productivity@synced": false,
-    "data@synced": false,
     "engineering@synced": false,
-    "remotion@synced": false,
     "context7@anthropic-plugin-directory": true,
     "frontend-design@claude-plugins-official": true
   },
