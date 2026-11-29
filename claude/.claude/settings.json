@@ -103,6 +103,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/shellcheck-edited.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/ruff-edited.sh"
           }
         ]
       }
