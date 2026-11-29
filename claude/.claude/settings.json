@@ -4,12 +4,6 @@
     "ENABLE_COMMIT_REVIEW": "0",
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
-  "deniedMcpServers": [
-    { "serverName": "claude.ai Notion" },
-    { "serverName": "claude.ai Canva" },
-    { "serverName": "claude.ai Microsoft 365" },
-    { "serverName": "claude.ai SlickTrip" }
-  ],
   "attribution": {
     "commit": "",
     "pr": "",
@@ -68,6 +62,23 @@
       "Bash(sudo *)"
     ]
   },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Notion"
+    },
+    {
+      "serverName": "claude.ai Canva"
+    },
+    {
+      "serverName": "claude.ai Microsoft 365"
+    },
+    {
+      "serverName": "claude.ai SlickTrip"
+    },
+    {
+      "serverName": "claude.ai Context7"
+    }
+  ],
   "hooks": {
     "Notification": [
       {
@@ -111,7 +122,9 @@
     "productivity@synced": false,
     "data@synced": false,
     "engineering@synced": false,
-    "remotion@synced": false
+    "remotion@synced": false,
+    "context7@anthropic-plugin-directory": true,
+    "frontend-design@claude-plugins-official": true
   },
   "outputStyle": "Cresh",
   "language": "Italiano",
@@ -170,16 +183,6 @@
       "ssh *"
     ]
   },
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": 400000
-    }
-  },
-  "voice": {
-    "enabled": true,
-    "mode": "hold"
-  },
-  "theme": "dark-ansi",
   "spinnerTipsEnabled": false,
   "spinnerVerbs": {
     "mode": "replace",
@@ -210,5 +213,15 @@
       "Facendo curl verso l'ignoto",
       "Interrogando il demone"
     ]
-  }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
+    }
+  },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "theme": "dark-ansi"
 }
