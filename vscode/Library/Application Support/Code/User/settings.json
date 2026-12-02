@@ -3,14 +3,36 @@
   // ── Look ────────────────────────────────────────────────
   "workbench.iconTheme": "material-icon-theme",
   "workbench.startupEditor": "none",
-  "workbench.tree.indent": 14,
+  "workbench.tree.indent": 10,
   "workbench.tree.renderIndentGuides": "always",
   "window.title": "${rootName}${separator}${activeEditorShort}",
+
+  // ── Screen space ────────────────────────────────────────
+  // Activity bar icons on top of the sidebar: frees a whole vertical strip
+  "workbench.activityBar.location": "top",
+  // Sticky scroll already shows where you are
+  "breadcrumbs.enabled": false,
+  // Cmd+P does the same job as the title bar search box
+  "window.commandCenter": false,
+  // Tabs shrink to fit; the oldest close on their own past 10 per group
+  "workbench.editor.tabSizing": "shrink",
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.limit.value": 10,
+  "workbench.editor.limit.perEditorGroup": true,
+  // Config files fold under their main file in the explorer (merged with defaults)
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, bun.lock, .nvmrc, .node-version, .prettierrc*, .prettierignore, eslint.config.*, tsconfig*.json",
+    "pyproject.toml": "uv.lock, .python-version, ruff.toml, requirements*.txt",
+    "Gemfile": "Gemfile.lock, .ruby-version",
+    "_config.yml": "_config.*.yml",
+    "README.md": "CHANGELOG.md, LICENSE*, CONTRIBUTING.md",
+  },
 
   // Same font as Ghostty, so editor and terminal look alike
   "editor.fontFamily": "'JetBrainsMono Nerd Font', Menlo, monospace",
   "editor.fontSize": 14,
-  "editor.lineHeight": 1.6,
+  "editor.lineHeight": 1.5,
   "editor.fontLigatures": true,
   "editor.cursorBlinking": "smooth",
   "editor.cursorSmoothCaretAnimation": "on",
@@ -26,6 +48,8 @@
   "terminal.integrated.fontSize": 13,
   "terminal.integrated.cursorStyle": "line",
   "terminal.integrated.cursorBlinking": true,
+  // Long build and test logs stay readable (default: 1000 lines)
+  "terminal.integrated.scrollback": 10000,
 
   // ── Editing ─────────────────────────────────────────────
   "editor.formatOnSave": true,
@@ -35,6 +59,12 @@
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
+  // Unsaved tabs stand out, since autosave only runs on focus change
+  "workbench.editor.highlightModifiedTabs": true,
+  // Case-sensitive only when the query has an uppercase letter
+  "search.smartCase": true,
+  // Brewfile is Ruby DSL: syntax colours instead of plain text
+  "files.associations": { "Brewfile": "ruby" },
 
   // ── Formatter per language ──────────────────────────────
   // Prettier only where it is the right tool, not as a global default
@@ -115,7 +145,8 @@
     "checkForMinikubeUpgrade": false,
     "vs-kubernetes.ignore-recommendations": true,
   },
-  "github.copilot.enable": { "*": false },
+  // No built-in chat/Copilot UI: Claude Code is its own extension
+  "chat.disableAIFeatures": true,
   "claudeCode.preferredLocation": "panel",
 
   // ── Privacy and noise ───────────────────────────────────
