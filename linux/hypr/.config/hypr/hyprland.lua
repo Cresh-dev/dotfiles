@@ -19,7 +19,7 @@ hl.monitor({
 
 local terminal    = "ghostty"
 local fileManager = "thunar"
-local menu        = "wofi --show drun"
+local menu        = "fuzzel"
 
 -----------------
 --- AUTOSTART ---
@@ -42,6 +42,7 @@ end)
 --- ENVIRONMENT VARIABLES ---
 -----------------------------
 
+hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 -- Intel only: the MX230 is powered off by supergfxd (Integrated mode, see linux/setup-arch.sh)
@@ -58,10 +59,10 @@ hl.config({
 
         border_size = 2,
 
-        -- Apprentice palette, same as Ghostty on the Mac
+        -- Apprentice palette, same as Ghostty on the Mac: one accent, no gradients
         col = {
-            active_border   = { colors = { "rgba(87afd7ee)", "rgba(87af87ee)" }, angle = 45 },
-            inactive_border = "rgba(444444aa)",
+            active_border   = "rgba(87afd7ee)",
+            inactive_border = "rgba(333333aa)",
         },
 
         resize_on_border = false,
@@ -177,7 +178,8 @@ hl.bind(mainMod .. " + D",      hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P",      hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J",      hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu --prompt '󰅍  ' | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd(terminal .. " -e btop")) -- CPU, RAM, temperature
 
 -- Screenshots: Print = area, annotated in satty (Ctrl+C copies, Ctrl+S saves);
 -- Super+Print = whole screen, saved to ~/Pictures/Screenshots and copied
