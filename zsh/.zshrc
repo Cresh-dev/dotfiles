@@ -76,6 +76,13 @@ mkcd() { mkdir -p "$1" && cd "$1"; }
 # Config globale in ~/.config/mise/config.toml
 eval "$(mise activate zsh)"
 
+# ── ssh-agent su Linux ───────────────────────────────────
+# Gira come socket utente di systemd. Hyprland, avviato dal display manager, non eredita
+# environment.d, e i suoi terminali non sono shell di login: per questo sta qui e non in
+# .zprofile. Sul Mac SSH_AUTH_SOCK arriva già da launchd.
+[[ -z "$SSH_AUTH_SOCK" && -S "${XDG_RUNTIME_DIR:-/nonexistent}/ssh-agent.socket" ]] \
+  && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
 # ── Override locali, non tracciati (repo pubblico) ───────
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
