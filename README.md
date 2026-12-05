@@ -42,18 +42,19 @@ Not stowed:
 ## Arch Linux laptop
 
 The shared packages `zsh git vim starship tmux mise claude ghostty` work as-is on Arch. `linux/` adds the
-desktop: `hypr` (Hyprland, hypridle, hyprlock, hyprpaper, hyprsunset), `waybar`, `mako` and
-`ghostty` (`linux.ghostty`, loaded by the shared Ghostty config through an optional
+desktop: `hypr` (Hyprland, hypridle, hyprlock, hyprpaper, hyprsunset), `waybar`, `mako`, `fuzzel`
+(launcher), `gtk` (dark Adwaita) and `ghostty` (`linux.ghostty`, loaded by the shared Ghostty config through an optional
 `config-file`). `linux/setup-arch.sh` does the system part with sudo: microcode, Intel video drivers,
 NVIDIA MX230 powered off (supergfxd Integrated mode, the open driver doesn't support Pascal), zram,
-NTP, fstrim, paccache, reflector, ufw, cleanup.
+NTP, fstrim, paccache, reflector, ufw, replaced packages, dark theme for GTK4 apps, cleanup. The
+whole desktop uses the Apprentice palette with a single accent, `#87afd7`.
 
 ```sh
 sudo pacman -S --needed stow starship zoxide fd git-delta gitleaks jq shellcheck mise socat
 cd ~/dotfiles
 linux/setup-arch.sh --dry-run && linux/setup-arch.sh
 stow zsh git vim starship tmux mise claude ghostty
-stow -d linux hypr waybar mako ghostty
+stow -d linux hypr waybar mako fuzzel gtk ghostty
 mise install
 ```
 

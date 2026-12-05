@@ -22,8 +22,13 @@ readonly PACKAGES=(
   qt5-wayland                          # Qt5 apps native on Wayland, not blurry via XWayland
   noto-fonts noto-fonts-emoji          # fallback for non-Latin text and emoji
   fwupd                                # BIOS and firmware updates (Lenovo 81N8)
+  fuzzel                               # app launcher and clipboard menu (replaces wofi)
+  imv                                  # image viewer, Wayland-native (replaces feh)
 )
 # nvidia-open supports Turing and newer only: on the Pascal MX230 it never loads.
+# One tool per job: each of these has a replacement above or a twin that stays
+# (google-chrome -> firefox, nano -> vim, wofi -> fuzzel, feh -> imv + hyprpaper).
+readonly REPLACED_PACKAGES=(google-chrome nano wofi feh)
 readonly NVIDIA_PACKAGES=(nvidia-open-dkms nvidia-settings nvidia-prime nvidia-utils lib32-nvidia-utils)
 
 DRY_RUN=false
@@ -118,6 +123,30 @@ integrated_gpu_only() {
   run sudo mkinitcpio -P
 }
 
+remove_replaced() {
+  log "Replaced packages"
+  local installed=() p
+  for p in "${REPLACED_PACKAGES[@]}"; do
+    pacman -Qq "$p" &>/dev/null && installed+=("$p")
+  done
+  if ((${#installed[@]})); then
+    run sudo pacman -Rns "${installed[@]}"
+  else
+    echo "already removed"
+  fi
+}
+
+desktop_defaults() {
+  log "Desktop: dark theme for GTK4/libadwaita apps, default browser and image viewer"
+  # settings.ini (linux/gtk) covers GTK3; libadwaita apps only read color-scheme.
+  run gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+  run gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark
+  run gsettings set org.gnome.desktop.interface icon-theme Adwaita
+  run gsettings set org.gnome.desktop.interface cursor-theme Adwaita
+  run xdg-settings set default-web-browser firefox.desktop
+  run xdg-mime default imv.desktop image/png image/jpeg image/gif image/webp image/bmp
+}
+
 zram() {
   log "zram: compressed swap, half the RAM, zstd"
   put_file /etc/systemd/zram-generator.conf '[zram0]
@@ -172,6 +201,8 @@ main() {
   sudo -v
   pacman_color
   upgrade_and_install
+  remove_replaced
+  desktop_defaults
   integrated_gpu_only
   # A kernel upgrade removes the running kernel's modules: zram and ufw (netfilter) can't
   # load them until reboot. Stop here; every step is safe to repeat.
