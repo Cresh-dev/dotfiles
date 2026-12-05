@@ -17,6 +17,11 @@ readonly PACKAGES=(
   grim slurp satty                     # screenshots: capture, select area, annotate
   network-manager-applet               # Wi-Fi in the waybar tray
   pacman-contrib ufw                   # paccache and its timer, firewall
+  reflector                            # weekly mirror refresh (reflector.timer)
+  ripgrep man-pages tldr               # same CLI as the Mac
+  qt5-wayland                          # Qt5 apps native on Wayland, not blurry via XWayland
+  noto-fonts noto-fonts-emoji          # fallback for non-Latin text and emoji
+  fwupd                                # BIOS and firmware updates (Lenovo 81N8)
 )
 # nvidia-open supports Turing and newer only: on the Pascal MX230 it never loads.
 readonly NVIDIA_PACKAGES=(nvidia-open-dkms nvidia-settings nvidia-prime nvidia-utils lib32-nvidia-utils)
@@ -131,9 +136,9 @@ vm.page-cluster = 0'
 }
 
 services() {
-  log "Services: clock sync, weekly SSD TRIM, weekly package cache cleanup"
+  log "Services: clock sync, weekly SSD TRIM, package cache cleanup, mirror refresh"
   run sudo timedatectl set-ntp true
-  run sudo systemctl enable --now fstrim.timer paccache.timer
+  run sudo systemctl enable --now fstrim.timer paccache.timer reflector.timer
 }
 
 firewall() {
