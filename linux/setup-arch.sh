@@ -170,6 +170,43 @@ services() {
   run sudo systemctl enable --now fstrim.timer paccache.timer reflector.timer
 }
 
+snapshots() {
+  log "Timeshift: rsync snapshots of / (home excluded), 5 daily and 3 weekly"
+  # Timeshift schedules through cron: without cronie running, no snapshot is ever taken.
+  run sudo systemctl enable --now cronie.service
+  if sudo test -f /etc/timeshift/timeshift.json; then
+    echo "already configured (sudo timeshift-gtk to change it)"
+  else
+    local uuid
+    uuid="$(findmnt -no UUID /)"
+    put_file /etc/timeshift/timeshift.json "{
+  \"backup_device_uuid\" : \"$uuid\",
+  \"parent_device_uuid\" : \"\",
+  \"do_first_run\" : \"false\",
+  \"btrfs_mode\" : \"false\",
+  \"include_btrfs_home\" : \"false\",
+  \"stop_cron_emails\" : \"true\",
+  \"schedule_monthly\" : \"false\",
+  \"schedule_weekly\" : \"true\",
+  \"schedule_daily\" : \"true\",
+  \"schedule_hourly\" : \"false\",
+  \"schedule_boot\" : \"false\",
+  \"count_monthly\" : \"2\",
+  \"count_weekly\" : \"3\",
+  \"count_daily\" : \"5\",
+  \"count_hourly\" : \"6\",
+  \"count_boot\" : \"5\",
+  \"exclude\" : [],
+  \"exclude-apps\" : []
+}"
+  fi
+  if ! sudo timeshift --list 2>/dev/null | grep -qE '^[0-9]+ +>'; then
+    run sudo timeshift --create --comments "first snapshot" --tags O
+  else
+    echo "snapshots already there"
+  fi
+}
+
 firewall() {
   log "Firewall: deny incoming, allow outgoing"
   run sudo ufw default deny incoming
@@ -212,6 +249,7 @@ main() {
   fi
   zram
   services
+  snapshots
   firewall
   clean_cache_and_orphans
   log "Done. Reboot: the GPU mode, microcode and zram take effect at boot."
