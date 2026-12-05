@@ -24,8 +24,14 @@ readonly PACKAGES=(
   fwupd                                # BIOS and firmware updates (Lenovo 81N8)
   fuzzel                               # app launcher and clipboard menu (replaces wofi)
   imv                                  # image viewer, Wayland-native (replaces feh)
+  docker docker-compose docker-buildx  # containers, native: no VM as on the Mac
+  kubectl helm kind kubectx k9s        # local Kubernetes, same tools as the Mac
 )
 # nvidia-open supports Turing and newer only: on the Pascal MX230 it never loads.
+# From the AUR, through yay
+readonly AUR_PACKAGES=(
+  freelens-bin                         # Kubernetes GUI (open source fork of Lens)
+)
 # One tool per job: each of these has a replacement above or a twin that stays
 # (google-chrome -> firefox, nano -> vim, wofi -> fuzzel, feh -> imv + hyprpaper).
 readonly REPLACED_PACKAGES=(google-chrome nano wofi feh)
@@ -73,7 +79,7 @@ check_prerequisites() {
   [[ $EUID -ne 0 ]] || die "run it as your user, not root: it calls sudo when needed"
   [[ -t 0 ]] || die "run it from a real terminal: sudo and pacman need to ask you things"
   local cmd
-  for cmd in supergfxctl mkinitcpio; do
+  for cmd in supergfxctl mkinitcpio yay; do
     command -v "$cmd" >/dev/null || die "$cmd missing"
   done
 }
@@ -93,6 +99,7 @@ upgrade_and_install() {
   # --needed skips packages already there, even if installed as a dependency: mark them
   # explicit, or the orphan cleanup below would remove them (it happened to pacman-contrib).
   run sudo pacman -D --asexplicit "${PACKAGES[@]}"
+  run yay -S --needed "${AUR_PACKAGES[@]}"
 }
 
 integrated_gpu_only() {
@@ -168,6 +175,31 @@ services() {
   log "Services: clock sync, weekly SSD TRIM, package cache cleanup, mirror refresh"
   run sudo timedatectl set-ntp true
   run sudo systemctl enable --now fstrim.timer paccache.timer reflector.timer
+}
+
+containers() {
+  log "Docker: started on first use, ports published on localhost only, logs rotated"
+  # Docker writes its own iptables rules, which bypass ufw: a "-p 8080:80" would be reachable
+  # from the whole Wi-Fi. "ip" makes 127.0.0.1 the default, like expose_ports_to_lan: false
+  # in OrbStack on the Mac. Publish on 0.0.0.0 explicitly when a port must be reachable.
+  run sudo mkdir -p /etc/docker
+  put_file /etc/docker/daemon.json '{
+  "ip": "127.0.0.1",
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" }
+}'
+  # The socket starts dockerd on the first docker command: no RAM used until then.
+  run sudo systemctl enable --now docker.socket
+  if sudo systemctl is-active --quiet docker.service; then
+    run sudo systemctl restart docker.service
+  fi
+  # The docker group is root-equivalent: normal on a personal laptop, never on a shared one.
+  if id -nG "$USER" | grep -qw docker; then
+    echo "$USER already in the docker group"
+  else
+    run sudo usermod -aG docker "$USER"
+    echo "log out and back in to use docker without sudo"
+  fi
 }
 
 snapshots() {
@@ -249,6 +281,7 @@ main() {
   fi
   zram
   services
+  containers
   snapshots
   firewall
   clean_cache_and_orphans

@@ -46,7 +46,8 @@ desktop: `hypr` (Hyprland, hypridle, hyprlock, hyprpaper, hyprsunset), `waybar`,
 (launcher), `gtk` (dark Adwaita) and `ghostty` (`linux.ghostty`, loaded by the shared Ghostty config through an optional
 `config-file`). `linux/setup-arch.sh` does the system part with sudo: microcode, Intel video drivers,
 NVIDIA MX230 powered off (supergfxd Integrated mode, the open driver doesn't support Pascal), zram,
-NTP, fstrim, paccache, reflector, Timeshift (with cronie), ufw, replaced packages, dark theme for GTK4 apps, cleanup. The
+NTP, fstrim, paccache, reflector, Timeshift (with cronie), Docker (socket-activated, ports on
+localhost) with kind, kubectl, helm, k9s and Freelens, ufw, replaced packages, dark theme for GTK4 apps, cleanup. The
 whole desktop uses the Apprentice palette with a single accent, `#87afd7`.
 
 ```sh

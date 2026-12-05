@@ -11,11 +11,11 @@ paths:
 
 ## Risorse
 - Ogni container ha `resources.requests` e `resources.limits` per CPU e memoria. Spiegami la differenza la prima volta: le `requests` servono allo scheduler per scegliere il nodo, i `limits` sono il tetto oltre il quale il container viene rallentato (CPU) o ucciso (memoria, OOMKilled).
-- Cluster locale su 8 GB di RAM: tieni la somma dei `limits` sotto ~1,5 GB con minikube a 2 GB.
+- Cluster locale su 8 GB di RAM (Mac e PC Arch): tieni la somma dei `limits` sotto ~1,5 GB con minikube a 2 GB o con kind.
 
 ## Immagini
 - Tag preciso (es. `nginx:1.27-alpine`), **mai `latest`**; `imagePullPolicy` coerente con il tag.
-- Devono esistere per `linux/arm64`: se un'immagine è solo `amd64`, segnalamelo prima di usarla.
+- Devono esistere per l'architettura della macchina: `linux/arm64` sul Mac, `linux/amd64` sul PC Arch. Se un'immagine ne copre una sola, segnalamelo prima di usarla.
 
 ## Sicurezza
 - `securityContext` sul pod e sul container: `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true` dove possibile, `capabilities.drop: ["ALL"]`.
