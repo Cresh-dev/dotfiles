@@ -42,3 +42,7 @@ keybind = cmd+alt+up=goto_split:up
 keybind = cmd+alt+down=goto_split:down
 keybind = cmd+shift+enter=toggle_split_zoom
 keybind = cmd+shift+e=equalize_splits
+
+# ── Override per macchina (opzionali) ────────────────────
+# Su Linux: font, decorazioni (vedi linux/ghostty in ~/dotfiles)
+config-file = ?linux.ghostty

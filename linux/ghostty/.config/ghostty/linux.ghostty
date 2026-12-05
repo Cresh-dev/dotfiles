@@ -1,0 +1,8 @@
+# Linux overrides, loaded by config.ghostty (config-file = ?linux.ghostty).
+# Missing on the Mac, so the shared config stays the same there.
+
+# 14 pt is sized for the Mac's Retina display; the laptop is a 1080p panel
+font-size = 11
+
+# Hyprland draws borders and blurs transparent windows: no title bar needed
+window-decoration = none
