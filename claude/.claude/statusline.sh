@@ -75,15 +75,23 @@ if [[ "$rate" != "-" ]]; then
   line+="${SEP}$(level_color "$rate" 70 90)${I_RATE} 5h ${rate}%${RESET}"
 fi
 
-# RAM: 8 GB is the tightest limit on this Mac. sysctl is ~2 ms, memory_pressure ~1 s.
-# Kernel pressure level: 1 normal, 2 warning, 4 critical (same as Activity Monitor).
-if [[ "${STATUSLINE_NO_RAM:-0}" != 1 ]] && ram_free="$(sysctl -n kern.memorystatus_level 2>/dev/null)"; then
-  case "$(sysctl -n kern.memorystatus_vm_pressure_level 2>/dev/null)" in
-    4) ram_color="$RED" ;;
-    2) ram_color="$YELLOW" ;;
-    *) ram_color="$GREY" ;;
-  esac
-  line+="${SEP}${ram_color}${I_RAM} ${ram_free}%${RESET}"
+# RAM: 8 GB is the tightest limit on the Mac. sysctl is ~2 ms, memory_pressure ~1 s.
+# macOS kernel pressure level: 1 normal, 2 warning, 4 critical (same as Activity Monitor).
+# Linux has no such level: use MemAvailable/MemTotal from /proc/meminfo, with fixed thresholds.
+if [[ "${STATUSLINE_NO_RAM:-0}" != 1 ]]; then
+  ram_free="" ram_color="$GREY"
+  if [[ -r /proc/meminfo ]]; then
+    ram_free="$(awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{if (t) printf "%d", a*100/t}' /proc/meminfo)"
+    if [[ -n "$ram_free" ]]; then
+      if (( ram_free < 10 )); then ram_color="$RED"; elif (( ram_free < 20 )); then ram_color="$YELLOW"; fi
+    fi
+  elif ram_free="$(sysctl -n kern.memorystatus_level 2>/dev/null)"; then
+    case "$(sysctl -n kern.memorystatus_vm_pressure_level 2>/dev/null)" in
+      4) ram_color="$RED" ;;
+      2) ram_color="$YELLOW" ;;
+    esac
+  fi
+  [[ -n "$ram_free" ]] && line+="${SEP}${ram_color}${I_RAM} ${ram_free}%${RESET}"
 fi
 
 printf '%s\n' "$line"

@@ -39,6 +39,10 @@ Not stowed:
 - `Brewfile`: every Homebrew formula, cask and VS Code extension (`brew bundle`).
 - `linux/`: old Hyprland setup (hypr, waybar, rofi, mako, kitty, swappy, zsh), kept for reference.
 
+On Arch Linux the packages `zsh git vim starship tmux mise claude` work as-is: install
+`stow starship zoxide fd git-delta gitleaks jq shellcheck mise socat` with pacman, then run
+`stow zsh git vim starship tmux mise claude` (`install.sh` is macOS-only).
+
 ## Install on a new Mac
 
 1. Install [Homebrew](https://brew.sh) and the Xcode Command Line Tools (`xcode-select --install`).

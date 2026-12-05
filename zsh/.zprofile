@@ -1,6 +1,7 @@
 # Login shell: environment and PATH only. Interactive setup lives in .zshrc.
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Homebrew exists only on the Mac; on Linux packages come from pacman
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 export MANPATH="$HOME/linux-man/man-pages-6.10:$MANPATH"

@@ -80,7 +80,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "osascript -e 'display notification \"Claude Code ti sta aspettando\" with title \"Claude Code\" sound name \"Glass\"'"
+            "command": "~/.claude/hooks/notify.sh"
           }
         ]
       }
