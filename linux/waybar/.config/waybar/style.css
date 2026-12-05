@@ -1,168 +1,106 @@
-@keyframes blink-warning {
-    70% {
-        color: white;
-    }
-
-    to {
-        color: white;
-        background-color: orange;
-    }
-}
-
-@keyframes blink-critical {
-    70% {
-      color: white;
-    }
-
-    to {
-        color: white;
-        background-color: red;
-    }
-}
+/* Apprentice palette, flat and dark: one accent (blue), yellow/red only for warnings */
+@define-color bg      #262626;
+@define-color surface #333333;
+@define-color fg      #bcbcbc;
+@define-color muted   #6c6c6c;
+@define-color accent  #87afd7;
+@define-color warning #ffffaf;
+@define-color critical #af5f5f;
 
 * {
     border: none;
     border-radius: 0;
     min-height: 0;
-    margin: 0;
-    padding: 0;
-}
-
-#waybar {
-    background: #323232;
-    color: white;
+    font-family: "JetBrainsMono Nerd Font";
     font-size: 13px;
 }
 
-/* Each module */
-#battery,
-#clock,
-#cpu,
-#custom-keyboard-layout,
-#memory,
-#mode,
-#network,
-#pulseaudio,
-#temperature,
-#tray {
-    padding-left: 10px;
-    padding-right: 10px;
+window#waybar {
+    background: @bg;
+    color: @fg;
 }
 
-#battery {
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+tooltip {
+    background: @bg;
+    border: 1px solid @surface;
+    border-radius: 6px;
 }
 
-#battery.warning {
-    color: orange;
+tooltip label {
+    color: @fg;
 }
 
-#battery.critical {
-    color: red;
+/* ── Workspaces ─────────────────────────────── */
+#workspaces {
+    margin: 0 4px;
 }
 
-#battery.warning.discharging {
-    animation-name: blink-warning;
-    animation-duration: 3s;
+#workspaces button {
+    margin: 4px 2px;
+    padding: 0 6px;
+    color: @muted;
+    background: transparent;
+    border-radius: 4px;
 }
 
-#battery.critical.discharging {
-    animation-name: blink-critical;
-    animation-duration: 2s;
+#workspaces button.active {
+    color: @fg;
+    background: @surface;
 }
 
+#workspaces button.urgent {
+    color: @critical;
+}
+
+#workspaces button:hover {
+    background: @surface;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* ── Clock ─────────────────────────────────── */
 #clock {
     font-weight: bold;
 }
 
-#cpu {
-  /* No styles */
+/* ── Right side ────────────────────────────── */
+#tray,
+#idle_inhibitor,
+#pulseaudio,
+#backlight,
+#battery {
+    padding: 0 10px;
 }
 
-#cpu.warning {
-    color: orange;
-}
-
-#cpu.critical {
-    color: red;
-}
-
-#memory {
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-#memory.warning {
-    color: orange;
-}
-
-#memory.critical {
-    color: red;
-    animation-name: blink-critical;
-    animation-duration: 2s;
-}
-
-#mode {
-    background: #64727D;
-    border-top: 2px solid white;
-    padding-bottom: 2px;
-}
-
-#network {
-}
-
-#network.disconnected {
-    color: orange;
-}
-
-#pulseaudio {
+#idle_inhibitor.activated {
+    color: @accent;
 }
 
 #pulseaudio.muted {
+    color: @muted;
 }
 
-#custom-spotify {
-    color: rgb(102, 220, 105);
+#battery.charging,
+#battery.plugged {
+    color: @accent;
 }
 
-#temperature {
+#battery.warning:not(.charging) {
+    color: @warning;
 }
 
-#temperature.critical {
-    color: red;
+@keyframes blink {
+    to {
+        color: @bg;
+        background: @critical;
+    }
 }
 
-#tray {
+#battery.critical:not(.charging) {
+    color: @critical;
+    animation: blink 1s steps(12) infinite alternate;
 }
 
-#window {
-  font-size: 0.9em;
-	font-weight: 400;
-	font-family: sans-serif;
+#tray > .needs-attention {
+    background: @critical;
 }
-
-#workspaces {
-  margin: 0 4px;
-}
-
-#workspaces button {
-  margin: 4px 0;
-  padding: 0 4px;
-  color: @base05;
-}
-
-#workspaces button.visible {
-}
-
-#workspaces button.active {
-  border-radius: 4px;
-  background-color: #3b3e47;
-}
-
-#workspaces button.urgent {
-  color: rgba(238, 46, 36, 1);
-}
-

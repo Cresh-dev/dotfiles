@@ -1,128 +1,86 @@
 {
-  // Global configuration
+  // Minimal bar: only what you look at many times a day.
+  // System stats (CPU, RAM, temperature) live in btop: Super+Shift+Esc
   "layer": "top",
-  "exclusive": true,
   "position": "bottom",
-  "height": 30,
-  "z-index": 1000,
+  "exclusive": true,
+  "height": 28,
 
-  // Layout dei moduli
-  "modules-left": [
-    "hyprland/workspaces"
-  ],
-  "modules-center": [
-    "clock#date",
-    "clock#time"
-  ],
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["clock"],
   "modules-right": [
-    "idle_inhibitor",
     "tray",
-    "memory",
-    "cpu",
-    "temperature",
+    "idle_inhibitor",
     "pulseaudio",
     "backlight",
     "battery"
   ],
-
-  // Modules Configuration
 
   "hyprland/workspaces": {
     "all-outputs": false,
     "disable-scroll": true
   },
 
-  "clock#date": {
+  // Date in the tooltip, calendar on hover
+  "clock": {
     "interval": 60,
-    "format": "  {:%a %d %b %Y}",
-    "tooltip-format": "{:%A, %d %B %Y}"
-  },
-
-  "clock#time": {
-    "interval": 1,
-    "format": "  {:%H:%M:%S}",
-    "tooltip": false
-  },
-
-  "cpu": {
-    "interval": 5,
-    "format": "  {usage}%",
-    "states": {
-      "warning": 70,
-      "critical": 90
-    },
-    "tooltip": true
-  },
-
-  "memory": {
-    "interval": 5,
-    "format": "  {used:0.1f}G / {total:0.1f}G",
-    "tooltip": true,
-    "states": {
-      "warning": 70,
-      "critical": 90
+    "format": "{:%H:%M}",
+    "tooltip-format": "<b>{:%A %d %B %Y}</b>\n\n<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "",
+      "format": {
+        "today": "<span color='#87afd7'><b>{}</b></span>"
+      }
     }
   },
 
-  "temperature": {
-    "interval": 5,
-    "format": "  {temperatureC}°C",
-    "tooltip": true,
-    "critical-threshold": 80
-  },
-
-  "pulseaudio": {
-    "scroll-step": 1,
-    "format": "{icon} {volume}%",
-    "format-bluetooth": "{icon} {volume}% ",
-    "format-muted": "  Mute",
-    "format-icons": {
-      "headphones": "",
-      "handsfree": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", ""]
-    },
-    "on-click": "pavucontrol"
-  },
-
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "  {percent}%",
-    "format-icons": ["", ""]
-  },
-
-  "battery": {
-    "interval": 10,
-    "states": {
-      "warning": 30,
-      "critical": 15
-    },
-    "format": "{icon}  {capacity}%",
-    "format-discharging": "{icon}  {capacity}%",
-    "format-charging": "  {capacity}%",
-    "format-icons": [
-      "", "", "", "", ""
-    ],
-    "tooltip": true
+  "tray": {
+    "icon-size": 16,
+    "spacing": 10
   },
 
   // Click to stop screen lock and suspend (presentations, videos)
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
-      "activated": "",
-      "deactivated": ""
+      "activated": "",
+      "deactivated": ""
     },
     "tooltip-format-activated": "Blocco schermo disattivato",
     "tooltip-format-deactivated": "Blocco schermo attivo"
   },
 
-  "tray": {
-    "icon-size": 21,
-    "spacing": 10
+  "pulseaudio": {
+    "scroll-step": 5,
+    "format": "{icon}  {volume}%",
+    "format-bluetooth": "  {volume}%",
+    "format-muted": "  muto",
+    "format-icons": {
+      "headphones": "",
+      "default": ["", "", ""]
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "  {percent}%",
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-"
+  },
+
+  "battery": {
+    "interval": 30,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "  {capacity}%",
+    "format-plugged": "  {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "{timeTo}, {power:.1f} W"
   }
 }
-
