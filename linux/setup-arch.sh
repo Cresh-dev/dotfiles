@@ -144,7 +144,7 @@ remove_replaced() {
 }
 
 desktop_defaults() {
-  log "Desktop: dark theme for GTK4/libadwaita apps, default browser and image viewer"
+  log "Desktop: dark theme for GTK4/libadwaita apps, default apps per file type"
   # settings.ini (linux/gtk) covers GTK3; libadwaita apps only read color-scheme.
   run gsettings set org.gnome.desktop.interface color-scheme prefer-dark
   run gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark
@@ -152,6 +152,10 @@ desktop_defaults() {
   run gsettings set org.gnome.desktop.interface cursor-theme Adwaita
   run xdg-settings set default-web-browser firefox.desktop
   run xdg-mime default imv.desktop image/png image/jpeg image/gif image/webp image/bmp
+  run xdg-mime default org.pwmt.zathura.desktop application/pdf
+  run xdg-mime default mpv.desktop video/mp4 video/x-matroska video/webm audio/mpeg audio/flac
+  # ranger.desktop needs a terminal: a folder opened from Firefox would not show up.
+  run xdg-mime default thunar.desktop inode/directory
 }
 
 zram() {
