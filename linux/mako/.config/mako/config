@@ -6,9 +6,9 @@ border-size=2
 border-radius=6
 default-timeout=5000
 
-background-color=#111111
-text-color=#eeeeee
-border-color=#444444
+background-color=#262626
+text-color=#bcbcbc
+border-color=#87afd7
 
 font=JetBrainsMono Nerd Font 11
 

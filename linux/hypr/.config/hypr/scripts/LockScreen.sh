@@ -1,2 +1,0 @@
-pidof hyprlock || hyprlock -q 
-
