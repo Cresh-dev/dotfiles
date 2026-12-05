@@ -172,9 +172,9 @@ vm.page-cluster = 0'
 }
 
 services() {
-  log "Services: clock sync, weekly SSD TRIM, package cache cleanup, mirror refresh"
+  log "Services: clock sync, weekly SSD TRIM, package cache cleanup, mirror refresh, firmware metadata"
   run sudo timedatectl set-ntp true
-  run sudo systemctl enable --now fstrim.timer paccache.timer reflector.timer
+  run sudo systemctl enable --now fstrim.timer paccache.timer reflector.timer fwupd-refresh.timer
 }
 
 containers() {
@@ -193,13 +193,17 @@ containers() {
   if sudo systemctl is-active --quiet docker.service; then
     run sudo systemctl restart docker.service
   fi
-  # The docker group is root-equivalent: normal on a personal laptop, never on a shared one.
-  if id -nG "$USER" | grep -qw docker; then
-    echo "$USER already in the docker group"
-  else
-    run sudo usermod -aG docker "$USER"
-    echo "log out and back in to use docker without sudo"
-  fi
+  # docker: run containers without sudo. It is root-equivalent: normal on a personal laptop,
+  # never on a shared one. wireshark: capture traffic without running the whole GUI as root.
+  local group
+  for group in docker wireshark; do
+    if id -nG "$USER" | grep -qw "$group"; then
+      echo "$USER already in the $group group"
+    else
+      run sudo usermod -aG "$group" "$USER"
+      echo "log out and back in to use the $group group"
+    fi
+  done
 }
 
 snapshots() {
