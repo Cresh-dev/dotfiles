@@ -37,11 +37,25 @@ the LSP plugins need `pyright`, `typescript-language-server` and `typescript`, i
 Not stowed:
 
 - `Brewfile`: every Homebrew formula, cask and VS Code extension (`brew bundle`).
-- `linux/`: old Hyprland setup (hypr, waybar, rofi, mako, kitty, swappy, zsh), kept for reference.
+- `linux/`: stow packages for the Arch laptop, linked with `stow -d linux <package>`.
 
-On Arch Linux the packages `zsh git vim starship tmux mise claude` work as-is: install
-`stow starship zoxide fd git-delta gitleaks jq shellcheck mise socat` with pacman, then run
-`stow zsh git vim starship tmux mise claude` (`install.sh` is macOS-only).
+## Arch Linux laptop
+
+The shared packages `zsh git vim starship tmux mise claude ghostty` work as-is on Arch. `linux/` adds the
+desktop: `hypr` (Hyprland, hypridle, hyprlock, hyprpaper, hyprsunset), `waybar`, `mako`, `kitty` (fallback
+terminal) and `ghostty` (`linux.ghostty`, loaded by the shared Ghostty config through an optional
+`config-file`). `linux/setup-arch.sh` does the system part with sudo: microcode, Intel video drivers,
+NVIDIA MX230 powered off (supergfxd Integrated mode, the open driver doesn't support Pascal), zram,
+NTP, fstrim, paccache, ufw, cleanup.
+
+```sh
+sudo pacman -S --needed stow starship zoxide fd git-delta gitleaks jq shellcheck mise socat
+cd ~/dotfiles
+linux/setup-arch.sh --dry-run && linux/setup-arch.sh
+stow zsh git vim starship tmux mise claude ghostty
+stow -d linux hypr waybar mako kitty ghostty
+mise install
+```
 
 ## Install on a new Mac
 
