@@ -19,6 +19,7 @@ readonly PACKAGES=(
   pacman-contrib ufw                   # paccache and its timer, firewall
   reflector                            # weekly mirror refresh (reflector.timer)
   ripgrep man-pages tldr               # same CLI as the Mac
+  clang                                # clangd, the C/C++ server of the clangd-lsp plugin
   qt5-wayland                          # Qt5 apps native on Wayland, not blurry via XWayland
   noto-fonts noto-fonts-emoji          # fallback for non-Latin text and emoji
   fwupd                                # BIOS and firmware updates (Lenovo 81N8)
