@@ -55,6 +55,10 @@ brew "openssh"
 brew "pkgconf"
 # File browser
 brew "ranger"
+# Rsync for cloud storage
+brew "rclone"
+# Fast, efficient and secure backup program
+brew "restic"
 # Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
 # Editor of encrypted files
