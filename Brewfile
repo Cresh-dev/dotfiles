@@ -1,4 +1,6 @@
 tap "nikitabobko/tap"
+# Simple, modern, secure file encryption
+brew "age"
 # Tool for generating GNU Standards-compliant Makefiles
 brew "automake"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -55,6 +57,8 @@ brew "pkgconf"
 brew "ranger"
 # Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
+# Editor of encrypted files
+brew "sops"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
