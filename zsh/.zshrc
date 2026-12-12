@@ -74,7 +74,7 @@ mkcd() { mkdir -p "$1" && cd "$1"; }
 
 # ── Versioni dei linguaggi (Node, Python, Ruby, Go, Java) ─
 # Config globale in ~/.config/mise/config.toml
-eval "$(mise activate zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh)"   # not installed on the VPS
 
 # ── ssh-agent su Linux ───────────────────────────────────
 # Gira come socket utente di systemd. Hyprland, avviato dal display manager, non eredita
